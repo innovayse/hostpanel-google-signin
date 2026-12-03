@@ -1,0 +1,55 @@
+{
+  "manifestVersion": 2,
+  "id": "google-signin",
+  "name": "Sign in with Google",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Lets clients sign in to Hostpanel with their Google account through OpenID Connect with PKCE; the id_token is verified against Google's published keys.",
+  "type": "App",
+  "capabilities": ["signIn"],
+  "category": "Authentication",
+  "color": "#4285F4",
+  "tags": ["google", "sign-in", "oauth", "openid-connect", "sso"],
+  "icon": "assets/icon.png",
+  "entryPoint": "Innovayse.Hostpanel.Plugins.GoogleSignIn.Application.GoogleSignInPlugin",
+  "sdkVersion": "1.0",
+  "license": "Proprietary",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-google-signin#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-google-signin/issues",
+  "showInIntegrations": true,
+  "integrationsCategory": "Authentication",
+  "settings": [
+    { "key": "client_id", "label": "setting.clientId", "type": "text", "required": true, "description": "setting.clientId.help", "placeholder": "1234567890-abc123.apps.googleusercontent.com" },
+    { "key": "client_secret", "label": "setting.clientSecret", "type": "secret", "required": true, "description": "setting.clientSecret.help" },
+    { "key": "hosted_domain", "label": "setting.hostedDomain", "type": "text", "required": false, "description": "setting.hostedDomain.help", "placeholder": "example.com" }
+  ],
+  "locales": {
+    "en": {
+      "setting.clientId": "Client ID",
+      "setting.clientId.help": "The OAuth client ID of a Web application client from the Google Cloud console. It ends with .apps.googleusercontent.com.",
+      "setting.clientSecret": "Client secret",
+      "setting.clientSecret.help": "The client secret of the same OAuth client. Stored encrypted and never shown again or written to a log.",
+      "setting.hostedDomain": "Google Workspace domain",
+      "setting.hostedDomain.help": "Optional. When set, only accounts of this Google Workspace domain can sign in; the domain is checked in the verified token, not only suggested to Google."
+    },
+    "ru": {
+      "setting.clientId": "Client ID",
+      "setting.clientId.help": "OAuth Client ID клиента типа Web application из консоли Google Cloud. Оканчивается на .apps.googleusercontent.com.",
+      "setting.clientSecret": "Client secret",
+      "setting.clientSecret.help": "Секрет того же OAuth-клиента. Хранится в зашифрованном виде, больше не показывается и не пишется в журнал.",
+      "setting.hostedDomain": "Домен Google Workspace",
+      "setting.hostedDomain.help": "Необязательно. Если задан, войти могут только учётные записи этого домена Google Workspace; домен проверяется в подтверждённом токене, а не только передаётся Google как подсказка."
+    },
+    "hy": {
+      "setting.clientId": "Client ID",
+      "setting.clientId.help": "Google Cloud console-ի Web application տեսակի OAuth հաճախորդի Client ID-ն։ Ավարտվում է .apps.googleusercontent.com-ով։",
+      "setting.clientSecret": "Client secret",
+      "setting.clientSecret.help": "Նույն OAuth հաճախորդի գաղտնի բանալին։ Պահվում է գաղտնագրված, այլևս չի ցուցադրվում և չի գրվում մատյանում։",
+      "setting.hostedDomain": "Google Workspace տիրույթ",
+      "setting.hostedDomain.help": "Ոչ պարտադիր։ Եթե նշված է, մուտք կարող են գործել միայն այս Google Workspace տիրույթի հաշիվները. տիրույթը ստուգվում է հաստատված թոքենում, ոչ միայն փոխանցվում Google-ին որպես հուշում։"
+    }
+  }
+}

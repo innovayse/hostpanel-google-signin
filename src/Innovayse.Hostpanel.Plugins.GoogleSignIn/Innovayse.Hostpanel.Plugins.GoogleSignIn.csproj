@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Innovayse.Hostpanel.Plugins.GoogleSignIn</AssemblyName>
+    <RootNamespace>Innovayse.Hostpanel.Plugins.GoogleSignIn</RootNamespace>
+    <Version>1.0.0</Version>
+    <Description>Sign in with Google plugin for Hostpanel: OpenID Connect authorization code flow with PKCE, with the id_token verified against Google's published keys.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ExcludeAssets="runtime" keeps the SDK and the HTTP factory assemblies out of the plugin's own output: the host
+         already loads them, and a second copy breaks every cast (the host refuses such a package). The id_token is
+         verified with System.Security.Cryptography from the framework, so the plugin needs no JWT library. -->
+    <PackageReference Include="Hostpanel.Sdk" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.Extensions.Http" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="assets/icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>Innovayse.Hostpanel.Plugins.GoogleSignIn.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>
