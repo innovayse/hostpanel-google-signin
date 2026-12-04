@@ -1,0 +1,2 @@
+# gitleaks false positives, reviewed: test fixtures with synthetic or documented sample values, PEM marker strings, format samples and character alphabets. No live credential.
+b36d5672d49bd33951883d8d6704c4468e8b0088:tests/Innovayse.Hostpanel.Plugins.GoogleSignIn.Tests/Support/GoogleSamples.cs:generic-api-key:13
